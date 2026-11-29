@@ -1,6 +1,6 @@
 package com.caiofreitas.library.models;
 
-import com.caiofreitas.library.services.exceptions.BusinessException;
+import com.caiofreitas.library.exceptions.BusinessException;
 import jakarta.persistence.*;
 
 import java.io.Serializable;

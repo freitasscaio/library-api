@@ -1,4 +1,4 @@
-package com.caiofreitas.library.services.exceptions;
+package com.caiofreitas.library.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException{
 
