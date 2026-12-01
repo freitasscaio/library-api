@@ -120,7 +120,11 @@ public class Loan implements Serializable {
     }
 
     public Double calculateFine(){
-        Long days = ChronoUnit.DAYS.between(expectedReturnDate, returnDate);
+        if(returnDate == null){
+            return 0.0;
+        }
+
+        long days = ChronoUnit.DAYS.between(expectedReturnDate, returnDate);
         if(days > 0){
             return (double) (days * 2);
         }
