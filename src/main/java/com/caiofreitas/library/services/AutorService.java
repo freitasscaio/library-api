@@ -7,6 +7,7 @@ import com.caiofreitas.library.repositories.AutorRepository;
 import com.caiofreitas.library.exceptions.BusinessException;
 import com.caiofreitas.library.exceptions.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,10 +16,6 @@ import java.util.List;
 public class AutorService {
 
     private final AutorRepository autorRepository;
-
-    private Autor findEntityById(Long id){
-        return autorRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Autor não encontrado: " + id));
-    }
 
     public AutorService(AutorRepository autorRepository) {
         this.autorRepository = autorRepository;
@@ -45,6 +42,7 @@ public class AutorService {
         return new AutorResponseDTO(autor.getId(), autor.getName(), autor.getNationality());
     }
 
+    @Transactional
     public AutorResponseDTO update(Long id, AutorRequestDTO autorRequestDTO){
         Autor autor = findEntityById(id);
 
@@ -56,6 +54,7 @@ public class AutorService {
         return new AutorResponseDTO(saved.getId(), saved.getName(), saved.getNationality());
     }
 
+    @Transactional
     public void delete(Long id){
         Autor autor = findEntityById(id);
         if(!autor.getBooks().isEmpty()){
@@ -63,6 +62,10 @@ public class AutorService {
         }
 
         autorRepository.delete(autor);
+    }
+
+    public Autor findEntityById(Long id){
+        return autorRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Autor não encontrado: " + id));
     }
 
 }
