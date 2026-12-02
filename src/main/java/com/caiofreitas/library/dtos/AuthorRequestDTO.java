@@ -2,7 +2,7 @@ package com.caiofreitas.library.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 
-public class AutorRequestDTO {
+public class AuthorRequestDTO {
 
     @NotBlank
     private String name;

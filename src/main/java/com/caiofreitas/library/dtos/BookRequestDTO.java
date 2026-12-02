@@ -1,6 +1,5 @@
 package com.caiofreitas.library.dtos;
 
-import com.caiofreitas.library.models.Autor;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -21,7 +20,7 @@ public class BookRequestDTO {
     private Integer totalQuantity;
 
     @NotNull
-    private Long autorId;
+    private Long authorId;
 
     public String getTitle() {
         return title;
@@ -55,11 +54,11 @@ public class BookRequestDTO {
         this.totalQuantity = totalQuantity;
     }
 
-    public Long getAutorId() {
-        return autorId;
+    public Long getAuthorId() {
+        return authorId;
     }
 
-    public void setAutorId(Long autorId) {
-        this.autorId = autorId;
+    public void setAuthorId(Long authorId) {
+        this.authorId = authorId;
     }
 }

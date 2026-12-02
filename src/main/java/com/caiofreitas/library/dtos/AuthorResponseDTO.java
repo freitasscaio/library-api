@@ -1,6 +1,6 @@
 package com.caiofreitas.library.dtos;
 
-public class AutorResponseDTO {
+public class AuthorResponseDTO {
 
     private Long id;
 
@@ -8,7 +8,7 @@ public class AutorResponseDTO {
 
     private String nationality;
 
-    public AutorResponseDTO(Long id, String name, String nationality) {
+    public AuthorResponseDTO(Long id, String name, String nationality) {
         this.id = id;
         this.name = name;
         this.nationality = nationality;

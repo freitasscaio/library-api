@@ -14,16 +14,16 @@ public class BookResponseDTO {
 
     private Integer availableQuantity;
 
-    private String autorName;
+    private String authorName;
 
-    public BookResponseDTO(Long id, String isbn, String title, Integer yearOfPublication, Integer totalQuantity, Integer availableQuantity, String autorName) {
+    public BookResponseDTO(Long id, String isbn, String title, Integer yearOfPublication, Integer totalQuantity, Integer availableQuantity, String authorName) {
         this.id = id;
         this.isbn = isbn;
         this.title = title;
         this.yearOfPublication = yearOfPublication;
         this.totalQuantity = totalQuantity;
         this.availableQuantity = availableQuantity;
-        this.autorName = autorName;
+        this.authorName = authorName;
     }
 
     public Long getId() {
@@ -50,7 +50,7 @@ public class BookResponseDTO {
         return availableQuantity;
     }
 
-    public String getAutorName() {
-        return autorName;
+    public String getAuthorName() {
+        return authorName;
     }
 }

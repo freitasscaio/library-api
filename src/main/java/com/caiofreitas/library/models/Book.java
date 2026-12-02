@@ -15,7 +15,7 @@ public class Book implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue (strategy = GenerationType.AUTO)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String title;
@@ -30,31 +30,31 @@ public class Book implements Serializable {
     private Integer availableQuantity;
 
     @ManyToOne
-    @JoinColumn(name = "autor_id")
-    private Autor autor;
+    @JoinColumn(name = "author_id")
+    private Author author;
 
-    @OneToMany(mappedBy = "book")
+    @OneToMany(mappedBy = "book", cascade = CascadeType.REMOVE)
     private List<Loan> loans = new ArrayList<>();
 
     public Book(){
     }
 
-    public Book(Long id, String title, String isbn, Integer yearOfPublication, Integer totalQuantity, Integer availableQuantity, Autor autor) {
+    public Book(Long id, String title, String isbn, Integer yearOfPublication, Integer totalQuantity, Integer availableQuantity, Author author) {
         this.id = id;
         this.title = title;
         this.isbn = isbn;
         this.yearOfPublication = yearOfPublication;
         this.totalQuantity = totalQuantity;
         this.availableQuantity = availableQuantity;
-        this.autor = autor;
+        this.author = author;
     }
 
-    public Autor getAutor() {
-        return autor;
+    public Author getAutor() {
+        return author;
     }
 
-    public void setAutor(Autor autor) {
-        this.autor = autor;
+    public void setAutor(Author author) {
+        this.author = author;
     }
 
     public List<Loan> getLoans() {

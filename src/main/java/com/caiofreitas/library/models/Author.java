@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Table(name = "tb_autor")
-public class Autor implements Serializable {
+@Table(name = "tb_author")
+public class Author implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -21,13 +21,13 @@ public class Autor implements Serializable {
 
     private String nationality;
 
-    @OneToMany(mappedBy = "autor")
+    @OneToMany(mappedBy = "author")
     private List<Book> books = new ArrayList<>();
 
-    public Autor() {
+    public Author() {
     }
 
-    public Autor(Long id, String name, String nationality) {
+    public Author(Long id, String name, String nationality) {
         this.id = id;
         this.name = name;
         this.nationality = nationality;
@@ -64,8 +64,8 @@ public class Autor implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Autor autor = (Autor) o;
-        return Objects.equals(id, autor.id);
+        Author author = (Author) o;
+        return Objects.equals(id, author.id);
     }
 
     @Override
