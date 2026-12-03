@@ -100,3 +100,7 @@ Para testar os endpoints, importe no Postman a coleção que está na pasta `pos
 - Implementar toda a lógica no Service
 - Criar exceções personalizadas
 - Criar retorno de erro na requisição mais detalhada, usando o padrão (timestamp, status, error, message, path)
+
+## Quer fazer este projeto?
+
+A especificação completa, com as classes, regras e critérios de aceite, está em [docs/desafio/DESAFIO.md](docs/desafio/DESAFIO.md).
